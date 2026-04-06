@@ -1,0 +1,42 @@
+# Layered Permissions (Vanish Levels)
+
+Vanish++ supports a vanish level system that controls which staff can see each other while vanished.
+
+## How It Works
+
+Every vanished player has a **vanish level** (default: 1). A player can only see another vanished player if their **see level** is equal to or greater than the target's **vanish level**.
+
+| Vanisher Level | Can be seen by see level... |
+| :--- | :--- |
+| 1 | 1+ |
+| 5 | 5+ |
+| 10 | 10+ |
+
+This lets you create tiers — for example, senior admins vanish at level 10 and are invisible to junior mods vanishing at level 1.
+
+## Configuration
+
+```yaml
+permissions:
+  layered-permissions-enabled: true
+  default-vanish-level: 1
+  default-see-level: 1
+  max-level: 100
+```
+
+Set `layered-permissions-enabled: false` to disable the system — all vanished players are visible to all staff with `vanishpp.see`.
+
+## Setting a Player's Level
+
+Use `/vperms` or your permission plugin to assign level-specific permissions:
+
+```
+vanishpp.level.<number>        # Sets vanish level
+vanishpp.see.level.<number>    # Sets see level
+```
+
+**Example:** A player with `vanishpp.level.10` vanishes at level 10. A player with `vanishpp.see.level.10` can see level-10 vanished players.
+
+## Scoreboard Display
+
+The `%level%` and `%vanish_level%` placeholders in the [[Vanish Scoreboard]] show the player's current vanish level.
