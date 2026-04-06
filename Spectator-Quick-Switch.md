@@ -1,46 +1,45 @@
 # Spectator Quick-Switch
 
-The Spectator Quick-Switch lets vanished players instantly enter and exit Spectator mode by double-tapping Shift — no commands needed.
+Double-tap Shift while vanished to instantly enter Spectator mode. Double-tap again to return to your exact previous gamemode.
 
-## How It Works
-
-1. While vanished, **double-tap Shift** → enter Spectator mode
-2. **Double-tap Shift again** → return to your exact previous gamemode (Survival, Creative, or Adventure)
-
-The transition is instant and silent.
+---
 
 ## Requirements
 
 - Player must be vanished
 - Permission: `vanishpp.spectator`
-- Rule `spectator_gamemode` must be `true` for that player (default: `true`)
-- Master switch `vanish-gamemodes.enabled: true` in `config.yml`
+- Rule `spectator_gamemode` must be `true` for that player
+- Master switch must be on
 
-## Unvanishing While in Spectator
+---
 
-If a player unvanishes while in Spectator mode, they are automatically forced back to their previous gamemode. This prevents accidental exposure of Spectator mode to normal players.
+## Enabling / Disabling
 
-Players with `vanishpp.spectator.bypass` are exempt from this forced restore — they remain in Spectator mode after unvanishing.
+> **Master switch (affects all players):**  
+> 📁 `plugins/Vanishpp/config.yml` → `vanish-gamemodes.enabled: false`  
+> 🔧 In-game: `/vconfig vanish-gamemodes.enabled false`  
+> 🔄 Apply: `/vreload`
 
-## Disabling Per-Player
+> **Per-player toggle:**  
+> `/vrules spectator_gamemode false`  
+> This disables the feature for that specific player without affecting others.
 
-```
-/vrules spectator_gamemode false
-```
+> **Change default for all new players:**  
+> 📁 `plugins/Vanishpp/config.yml` → `default-rules.spectator_gamemode: false`  
+> 🔧 In-game: `/vconfig default-rules.spectator_gamemode false`
 
-This disables the feature for that specific player without affecting others.
+---
 
-## Disabling Globally
+## Forced Restore on Unvanish
 
-In `config.yml`:
+When a player unvanishes while in Spectator mode, they are automatically forced back to their previous gamemode.
 
-```yaml
-vanish-gamemodes:
-  enabled: false
-```
+> **To let a player stay in Spectator after unvanishing:**  
+> Assign permission: `vanishpp.spectator.bypass`  
+> Via your permission plugin or: `/vperms <player> vanishpp.spectator.bypass set`
 
-When `false`, no player can use the quick-switch regardless of permission or rule.
+---
 
-## Feedback
+## Feedback Message
 
-When entering or exiting Spectator mode via this feature, a 3-second action bar message is shown. This message is not overwritten by the normal vanish status bar for its full duration.
+A 3-second action bar message is shown when entering or exiting Spectator mode. This message is not overwritten by the vanish status bar for its full duration.

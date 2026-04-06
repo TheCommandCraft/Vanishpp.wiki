@@ -1,6 +1,6 @@
 # Personal Rules (VRules)
 
-Personal rules let each vanished player fine-tune exactly what they can and cannot do while vanished. Rules are stored per-player and persist across sessions.
+Personal rules let each vanished player fine-tune exactly what they can and cannot do while vanished. Rules persist across sessions.
 
 ## Usage
 
@@ -9,112 +9,145 @@ Personal rules let each vanished player fine-tune exactly what they can and cann
 /vrules <player> <rule> [true|false]   (requires vanishpp.rules.others)
 ```
 
-Running `/vrules` with no arguments opens the interactive rule menu showing all current values with toggle buttons.
+Running `/vrules` with no arguments opens the interactive menu with toggle buttons.
+
+> **To change the default value of any rule for all players:**  
+> 📁 `plugins/Vanishpp/config.yml` → `default-rules.<rule_name>`  
+> 🔧 In-game: `/vconfig default-rules.can_break_blocks true`  
+> 🔄 Apply: `/vreload`  
+> Individual player overrides (set via `/vrules`) always take precedence over defaults.
 
 ---
 
 ## Rules Reference
 
 ### `can_break_blocks`
-**Default:** `false`
+Whether the player can break blocks while vanished.
 
-Whether the player can break blocks while vanished. When `false`, attempting to break a block is cancelled and a warning is shown (if `show_notifications` is enabled).
+| | |
+| :--- | :--- |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_break_blocks: true` |
+| **Per-player** | `/vrules can_break_blocks true` |
 
 ---
 
 ### `can_place_blocks`
-**Default:** `false`
-
 Whether the player can place blocks while vanished.
+
+| | |
+| :--- | :--- |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_place_blocks: true` |
+| **Per-player** | `/vrules can_place_blocks true` |
 
 ---
 
 ### `can_interact`
-**Default:** `true`
+Whether the player can interact with the world — chests, buttons, levers, villager trading.
 
-Whether the player can interact with the world — opening chests, pressing buttons, pulling levers, trading with villagers, etc. Setting this to `false` blocks all right-click interactions with blocks and entities.
+| | |
+| :--- | :--- |
+| **Default** | `true` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_interact: false` |
+| **Per-player** | `/vrules can_interact false` |
 
 ---
 
 ### `can_hit_entities`
-**Default:** `false`
+Whether the player can deal damage to players or mobs.
 
-Whether the player can deal damage to players or mobs while vanished. When `false`, all attacks are cancelled.
+| | |
+| :--- | :--- |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_hit_entities: true` |
+| **Per-player** | `/vrules can_hit_entities true` |
 
 ---
 
 ### `can_pickup_items`
-**Default:** `false`
+Whether the player can pick up dropped items.
 
-Whether the player can pick up dropped items. When `false`, items pass through the player without being collected.
+| | |
+| :--- | :--- |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_pickup_items: true` |
+| **Per-player** | `/vrules can_pickup_items true` |
 
 ---
 
 ### `can_drop_items`
-**Default:** `false`
+Whether the player can drop items from their inventory.
 
-Whether the player can drop items from their inventory while vanished.
+| | |
+| :--- | :--- |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_drop_items: true` |
+| **Per-player** | `/vrules can_drop_items true` |
 
 ---
 
 ### `can_chat`
-**Default:** `false`
+Whether the player can send chat messages without confirmation. When `false`, messages are held until confirmed with `/vchat confirm`.
 
-Whether the player can send chat messages while vanished. When `false`, messages are intercepted and the player is prompted to confirm with `/vchat confirm`. This works alongside `prevent-accidental-chat` in `config.yml`.
+| | |
+| :--- | :--- |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_chat: true` |
+| **Per-player** | `/vrules can_chat true` |
 
 ---
 
 ### `can_trigger_physical`
-**Default:** `false`
+Whether the player triggers pressure plates, tripwires, farmland trampling, and turtle eggs.
 
-Whether the player triggers physical block interactions — pressure plates, tripwires, farmland trampling, turtle egg crushing. When `false`, the player walks over all of these without any effect.
+| | |
+| :--- | :--- |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_trigger_physical: true` |
+| **Per-player** | `/vrules can_trigger_physical true` |
 
 ---
 
 ### `can_throw`
-**Default:** `false`
+Whether the player can throw projectiles or use ranged weapons — snowballs, eggs, ender pearls, potions, bows, crossbows.
 
-Whether the player can throw projectiles or use ranged weapons — snowballs, eggs, ender pearls, splash/lingering potions, bows, crossbows. When `false`, all throwing and shooting is blocked.
+| | |
+| :--- | :--- |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_throw: true` |
+| **Per-player** | `/vrules can_throw true` |
 
 ---
 
 ### `mob_targeting`
-**Default:** `false`
+Whether mobs can target and attack the vanished player. When `false`, mobs instantly lose the player as a target.
 
-Whether mobs can target and attack the vanished player. When `false`, mobs that attempt to target the player immediately lose them. Mobs that were already targeting the player before vanish also lose their target instantly.
+| | |
+| :--- | :--- |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.mob_targeting: true` |
+| **Per-player** | `/vrules mob_targeting true` |
 
 ---
 
 ### `spectator_gamemode`
-**Default:** `true`
+Whether the player can use the Spectator Quick-Switch (double-tap Shift). Requires `vanishpp.spectator`.
 
-Whether the player can use the [[Spectator Quick-Switch]] feature (double-tap Shift to enter/exit Spectator mode while vanished). Requires `vanishpp.spectator`.
+| | |
+| :--- | :--- |
+| **Default** | `true` |
+| **Change default** | 📁 `config.yml` → `default-rules.spectator_gamemode: false` |
+| **Per-player** | `/vrules spectator_gamemode false` |
+| **Disable globally** | 📁 `config.yml` → `vanish-gamemodes.enabled: false` |
 
 ---
 
 ### `show_notifications`
-**Default:** `true`
+Whether the player sees action-bar warnings when a blocked action is attempted.
 
-Whether the player receives action-bar warning messages when a blocked action is attempted (e.g., "Action Blocked: Cannot break blocks while vanished"). Set to `false` to suppress these warnings.
-
----
-
-## Default Values
-
-Default rule values for all players are set in `config.yml` under `default-rules`. Individual player overrides are stored in the database and take precedence.
-
-```yaml
-default-rules:
-  can_break_blocks: false
-  can_place_blocks: false
-  can_hit_entities: false
-  can_pickup_items: false
-  can_drop_items: false
-  can_trigger_physical: false
-  can_interact: true
-  can_throw: false
-  can_chat: false
-  mob_targeting: false
-  show_notifications: true
-  spectator_gamemode: true
-```
+| | |
+| :--- | :--- |
+| **Default** | `true` |
+| **Change default** | 📁 `config.yml` → `default-rules.show_notifications: false` |
+| **Per-player** | `/vrules show_notifications false` |

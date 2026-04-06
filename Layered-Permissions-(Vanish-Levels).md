@@ -14,17 +14,30 @@ Every vanished player has a **vanish level** (default: 1). A player can only see
 
 This lets you create tiers — for example, senior admins vanish at level 10 and are invisible to junior mods vanishing at level 1.
 
-## Configuration
+## Enabling / Disabling
 
-```yaml
-permissions:
-  layered-permissions-enabled: true
-  default-vanish-level: 1
-  default-see-level: 1
-  max-level: 100
-```
+> 📁 `plugins/Vanishpp/config.yml` → `permissions.layered-permissions-enabled: true`  
+> 🔧 In-game: `/vconfig permissions.layered-permissions-enabled false`  
+> 🔄 Apply: `/vreload`
 
-Set `layered-permissions-enabled: false` to disable the system — all vanished players are visible to all staff with `vanishpp.see`.
+Set to `false` to disable the system — all vanished players are visible to all staff with `vanishpp.see`.
+
+## Defaults
+
+> **Set the default vanish level for all players:**  
+> 📁 `plugins/Vanishpp/config.yml` → `permissions.default-vanish-level: 1`  
+> 🔧 In-game: `/vconfig permissions.default-vanish-level 1`  
+> 🔄 Apply: `/vreload`
+
+> **Set the default see level:**  
+> 📁 `plugins/Vanishpp/config.yml` → `permissions.default-see-level: 1`  
+> 🔧 In-game: `/vconfig permissions.default-see-level 1`  
+> 🔄 Apply: `/vreload`
+
+> **Set the maximum allowed level:**  
+> 📁 `plugins/Vanishpp/config.yml` → `permissions.max-level: 100`  
+> 🔧 In-game: `/vconfig permissions.max-level 100`  
+> 🔄 Apply: `/vreload`
 
 ## Setting a Player's Level
 
@@ -36,6 +49,11 @@ vanishpp.see.level.<number>    # Sets see level
 ```
 
 **Example:** A player with `vanishpp.level.10` vanishes at level 10. A player with `vanishpp.see.level.10` can see level-10 vanished players.
+
+```
+/vperms Notch vanishpp.level.10 set
+/vperms Notch vanishpp.see.level.10 set
+```
 
 ## Scoreboard Display
 

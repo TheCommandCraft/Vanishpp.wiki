@@ -10,12 +10,9 @@ Vanish++ stores per-player data (vanish state, rules, vanish level, acknowledgem
 | `MYSQL` | Network database. Recommended for multi-server setups. |
 | `POSTGRESQL` | Network database. Alternative to MySQL. |
 
-Set the type in `config.yml`:
-
-```yaml
-storage:
-  type: "YAML"   # YAML, MYSQL, or POSTGRESQL
-```
+> 📁 `plugins/Vanishpp/config.yml` → `storage.type: "YAML"`  
+> 🔧 In-game: `/vconfig storage.type MYSQL`  
+> 🔄 Apply: `/vreload`
 
 ---
 
@@ -29,18 +26,21 @@ No setup required. Data is stored in `plugins/Vanishpp/data.yml`.
 
 ## MySQL
 
-```yaml
-storage:
-  type: "MYSQL"
-  mysql:
-    host: "localhost"
-    port: 3306
-    database: "vanishpp"
-    username: "root"
-    password: "yourpassword"
-    use-ssl: false
-    pool-size: 10
-```
+> 📁 `plugins/Vanishpp/config.yml`:
+> ```yaml
+> storage:
+>   type: "MYSQL"
+>   mysql:
+>     host: "localhost"
+>     port: 3306
+>     database: "vanishpp"
+>     username: "root"
+>     password: "yourpassword"
+>     use-ssl: false
+>     pool-size: 10
+> ```
+> 🔧 Individual keys: `/vconfig storage.mysql.host db.example.com`  
+> 🔄 Apply: `/vreload`
 
 Create the database before starting the server:
 
@@ -54,18 +54,21 @@ The plugin creates all tables automatically on startup.
 
 ## PostgreSQL
 
-```yaml
-storage:
-  type: "POSTGRESQL"
-  mysql:
-    host: "localhost"
-    port: 5432
-    database: "vanishpp"
-    username: "postgres"
-    password: "yourpassword"
-    use-ssl: false
-    pool-size: 10
-```
+> 📁 `plugins/Vanishpp/config.yml`:
+> ```yaml
+> storage:
+>   type: "POSTGRESQL"
+>   mysql:
+>     host: "localhost"
+>     port: 5432
+>     database: "vanishpp"
+>     username: "postgres"
+>     password: "yourpassword"
+>     use-ssl: false
+>     pool-size: 10
+> ```
+> 🔧 In-game: `/vconfig storage.type POSTGRESQL`  
+> 🔄 Apply: `/vreload`
 
 > Note: PostgreSQL uses the same `mysql:` block in the config — the `type` field controls which driver is used.
 

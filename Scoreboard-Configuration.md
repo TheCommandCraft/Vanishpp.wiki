@@ -1,6 +1,9 @@
 # Scoreboard Configuration
 
-The scoreboard layout is defined in `plugins/Vanishpp/scoreboards.yml`. Reload with `/vreload`.
+The scoreboard layout is defined in `plugins/Vanishpp/scoreboards.yml`.
+
+> 📁 Edit: `plugins/Vanishpp/scoreboards.yml`  
+> 🔄 Apply: `/vreload`
 
 See [[Vanish Scoreboard]] for the full placeholder reference and feature explanation.
 
@@ -31,6 +34,24 @@ movement-update: true
 movement-cooldown: 100
 timezone: "default"
 ```
+
+## Settings
+
+> **Change the update interval (ticks):**  
+> 📁 `plugins/Vanishpp/scoreboards.yml` → `update-interval: 1`  
+> 🔄 Apply: `/vreload`
+
+> **Enable/disable movement-triggered updates:**  
+> 📁 `plugins/Vanishpp/scoreboards.yml` → `movement-update: true`  
+> 🔄 Apply: `/vreload`
+
+> **Set the movement update cooldown (milliseconds):**  
+> 📁 `plugins/Vanishpp/scoreboards.yml` → `movement-cooldown: 100`  
+> 🔄 Apply: `/vreload`
+
+> **Set the timezone for `%time%` and `%date%`:**  
+> 📁 `plugins/Vanishpp/scoreboards.yml` → `timezone: "Europe/Berlin"`  
+> 🔄 Apply: `/vreload`
 
 ## Tips
 

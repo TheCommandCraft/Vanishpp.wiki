@@ -1,87 +1,98 @@
 # Packet-Level Hiding
 
-Vanish++ hooks into the server's network layer via ProtocolLib to intercept and suppress packets that would reveal a vanished player's existence. This is what separates it from basic vanish plugins.
+Vanish++ hooks into the server's network layer via ProtocolLib to intercept and suppress packets that would reveal a vanished player's existence.
 
-> All features on this page require **ProtocolLib 5.3.0+**.
+> All features on this page require **ProtocolLib 5.3.0+**.  
+> 📁 All settings are in `plugins/Vanishpp/config.yml`  
+> 🔧 Change any value in-game with `/vconfig <key> <value>` then `/vreload`
 
 ---
 
 ## Tab-Completion Scrubbing
 
-When a normal player types a command and presses Tab, the server sends a list of matching player names. Vanish++ intercepts this packet and removes all vanished player names before it reaches the client.
+Vanished player names are stripped from tab-completion packets before they reach any client — in chat, vanilla commands, and plugin commands.
 
-This applies to:
-- Chat tab-completion
-- Vanilla command arguments (e.g. `/tell <tab>`)
-- Plugin command arguments
-
-Controlled by: `invisibility-features.hide-from-tab-complete: true`
+> **To disable:**  
+> 📁 `plugins/Vanishpp/config.yml` → `invisibility-features.hide-from-tab-complete: false`  
+> 🔧 In-game: `/vconfig invisibility-features.hide-from-tab-complete false`
 
 ---
 
 ## Server List Player Count
 
-When a player hovers over the server in their multiplayer list, the server sends the current player count. Vanish++ adjusts this count to exclude vanished players.
+The player count shown in the multiplayer server list excludes vanished players. If you are the only online player and you are vanished, the server shows **0 / 20**.
 
-If you are the only online player and you are vanished, the server shows **0 / 20** rather than **1 / 20**.
-
-Controlled by: `vanish-appearance.adjust-server-list: true` and `vanish-effects.hide-from-server-list: true`
+> **To disable server list adjustment:**  
+> 📁 `plugins/Vanishpp/config.yml`  
+> ```yaml
+> vanish-appearance:
+>   adjust-server-list: false
+> vanish-effects:
+>   hide-from-server-list: false
+> ```
+> 🔧 In-game: `/vconfig vanish-appearance.adjust-server-list false`
 
 ---
 
 ## Staff Glow Indicator
 
-Vanished players render with a glowing outline visible **only to staff** with `vanishpp.see`. The glow metadata is injected per-packet for each staff player individually — non-staff clients never receive it.
+Vanished players render with a glowing outline visible **only to staff** with `vanishpp.see`. The glow is injected per-packet for each staff player individually.
 
-Controlled by: `vanish-appearance.staff-glow: true`
+> **To disable staff glow:**  
+> 📁 `plugins/Vanishpp/config.yml` → `vanish-appearance.staff-glow: false`  
+> 🔧 In-game: `/vconfig vanish-appearance.staff-glow false`
 
 ---
 
 ## Staff Tab List View
 
-Players with `vanishpp.see` see vanished players in the tab list as **gray, italicized** entries. Normal players see no entry at all.
+Players with `vanishpp.see` see vanished players in the tab list as gray, italicized entries. Normal players see no entry.
 
----
-
-## Packet Suppression
-
-Vanish++ blocks the following outgoing packets for unauthorized clients:
-
-| Packet | Purpose |
-| :--- | :--- |
-| `PLAYER_INFO` / `PLAYER_INFO_UPDATE` | Tab list presence |
-| `SPAWN_ENTITY` / `NAMED_ENTITY_SPAWN` | Entity spawning on client |
-| `ENTITY_METADATA` | Entity state (prevents glow leaking) |
-| `ENTITY_EQUIPMENT` | Armor/item visibility |
-| `ANIMATION` | Arm swing animations |
-| `ENTITY_EFFECT` | Potion effect particles |
-| `ENTITY_VELOCITY` | Movement vectors |
-| `REL_ENTITY_MOVE` | Relative position updates |
-| `ENTITY_LOOK` | Rotation updates |
-| `ENTITY_TELEPORT` | Teleport packets |
-| `ENTITY_HEAD_ROTATION` | Head tracking |
-| `COLLECT` | Item pickup events (scrubs vanished names) |
-| `SET_PASSENGERS` | Mount/unmount events |
-| `SCOREBOARD_TEAM` | Team packets (removes vanished names) |
+> **To change the tab prefix shown to staff:**  
+> 📁 `plugins/Vanishpp/config.yml` → `vanish-appearance.tab-prefix`  
+> 🔧 In-game: `/vconfig vanish-appearance.tab-prefix "&c[HIDDEN] "`
 
 ---
 
 ## Fake Join / Quit Messages
 
-Rather than sending a real disconnect or connect packet, Vanish++ broadcasts a **fake translation packet** using the server's built-in join/quit translation keys. This means:
+Vanish++ broadcasts a fake translation packet instead of a real join/quit — indistinguishable in any language.
 
-- German players see the message in German
-- English players see it in English
-- It is byte-for-byte identical to a real join/quit message
+> **To customise fake message text:**  
+> 📁 `plugins/Vanishpp/config.yml` → `messages.fake-join` / `messages.fake-quit`  
+> Leave empty to use the server's native translation.  
+> 🔧 In-game: `/vconfig messages.fake-quit ""`
 
-The real join/quit is suppressed before it reaches players. Controlled by:
+> **To disable fake/real message behaviour:**  
+> 📁 `plugins/Vanishpp/config.yml`
+> ```yaml
+> vanish-effects:
+>   hide-real-quit-messages: true
+>   hide-real-join-messages: true
+>   broadcast-fake-quit: true
+>   broadcast-fake-join: true
+> ```
+> 🔧 In-game: `/vconfig vanish-effects.broadcast-fake-quit false`
 
-```yaml
-vanish-effects:
-  hide-real-quit-messages: true
-  hide-real-join-messages: true
-  broadcast-fake-quit: true
-  broadcast-fake-join: true
-```
+---
 
-Custom fake messages can be set in `config.yml` under `messages.fake-join` and `messages.fake-quit`. Leave empty to use the server's native translation.
+## Packet Suppression Reference
+
+The following packets are suppressed for unauthorized clients:
+
+| Packet | What It Prevents |
+| :--- | :--- |
+| `PLAYER_INFO` / `PLAYER_INFO_UPDATE` | Tab list presence |
+| `SPAWN_ENTITY` / `NAMED_ENTITY_SPAWN` | Entity appearing on client |
+| `ENTITY_METADATA` | Glow/state leaking |
+| `ENTITY_EQUIPMENT` | Armor/item visibility |
+| `ANIMATION` | Arm swing animations |
+| `ENTITY_EFFECT` | Potion effect particles |
+| `ENTITY_VELOCITY` | Movement vectors |
+| `REL_ENTITY_MOVE` | Position updates |
+| `ENTITY_LOOK` | Rotation updates |
+| `ENTITY_TELEPORT` | Teleport packets |
+| `ENTITY_HEAD_ROTATION` | Head tracking |
+| `COLLECT` | Item pickup (scrubs vanished names) |
+| `SET_PASSENGERS` | Mount/unmount events |
+| `SCOREBOARD_TEAM` | Team packets (removes vanished names) |

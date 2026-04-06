@@ -1,6 +1,6 @@
 # Silent Chests
 
-When `silent-chests` is enabled, vanished players can open containers without any sound or animation being produced.
+Vanished players can open containers without producing any animation or sound.
 
 ## Supported Containers
 
@@ -12,21 +12,16 @@ When `silent-chests` is enabled, vanished players can open containers without an
 
 ## How It Works
 
-When a vanished player opens a container, Vanish++ opens a **snapshot copy** of the inventory rather than the real container. This prevents the `Container.startOpen()` call entirely, meaning:
+Vanish++ opens a snapshot copy of the inventory instead of the real container, preventing the `startOpen()` call entirely — no lid animation, no sound, no "chest is open" indicator on other clients. Changes sync back to the real inventory on close.
 
-- No lid-opening animation
-- No chest-open sound
-- No "chest is open" indicator on other clients
+## Enabling / Disabling
 
-When the player closes the container, any changes made to the snapshot are synced back to the real inventory.
-
-## Configuration
-
-```yaml
-invisibility-features:
-  silent-chests: true
-```
+> 📁 `plugins/Vanishpp/config.yml` → `invisibility-features.silent-chests: false`  
+> 🔧 In-game: `/vconfig invisibility-features.silent-chests false`  
+> 🔄 Apply: `/vreload`
 
 ## Permission
 
-`vanishpp.silentchest` — players without this permission open containers normally even while vanished.
+> Players need `vanishpp.silentchest` to benefit from silent chests.  
+> Without it, containers open normally even while vanished.  
+> Assign via: `/vperms <player> vanishpp.silentchest set`

@@ -1,19 +1,14 @@
 # Plugin Hiding
 
-Vanish++ hides itself from the `/plugins` (or `/pl`) command output for non-staff players.
+Vanish++ hides itself from `/plugins` (and `/pl`) for non-staff players.
 
 ## Behavior
 
-- **Normal players** see a filtered plugin list with Vanish++ removed
-- **OPs and staff** see the full list, plus a delayed interactive notification informing them the feature is active
+- **Normal players** see a filtered plugin list with Vanish++ absent
+- **OPs and staff** see the full list plus a delayed interactive notification, with a button to temporarily unhide or permanently dismiss it via `/vack`
 
-The notification includes a button to temporarily unhide the plugin or to acknowledge and permanently dismiss the notice using `/vack`.
+## Enabling / Disabling
 
-## Configuration
-
-```yaml
-hide-announcements:
-  hide-from-plugin-list: true
-```
-
-Set to `false` to disable and show Vanish++ in `/plugins` for everyone.
+> 📁 `plugins/Vanishpp/config.yml` → `hide-announcements.hide-from-plugin-list: false`  
+> 🔧 In-game: `/vconfig hide-announcements.hide-from-plugin-list false`  
+> 🔄 Apply: `/vreload`

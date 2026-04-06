@@ -2,27 +2,28 @@
 
 Vanish++ can automatically manage flight when a player vanishes or unvanishes.
 
-## Configuration
+## Enabling / Disabling Auto-Fly
 
-```yaml
-flight-control:
-  vanish-enable-fly: true
-  unvanish-disable-fly: true
-```
+> **Enable flight when vanishing:**  
+> 📁 `plugins/Vanishpp/config.yml` → `flight-control.vanish-enable-fly: false`  
+> 🔧 In-game: `/vconfig flight-control.vanish-enable-fly false`  
+> Also requires permission: `vanishpp.fly`
 
-### `vanish-enable-fly`
+> **Disable flight when unvanishing:**  
+> 📁 `plugins/Vanishpp/config.yml` → `flight-control.unvanish-disable-fly: false`  
+> 🔧 In-game: `/vconfig flight-control.unvanish-disable-fly false`  
+> Set to `false` if your server uses rank-based flight permissions — players who had fly before vanishing will keep it after unvanishing.
 
-When `true`, flight is automatically enabled when a player vanishes. Requires `vanishpp.fly`.
+🔄 Apply either change with: `/vreload`
 
-### `unvanish-disable-fly`
+## Permission
 
-When `true`, flight is automatically disabled when a player unvanishes.
+> `vanishpp.fly` — required for auto-fly on vanish to activate.  
+> Assign via: `/vperms <player> vanishpp.fly set`
 
-Set to `false` if your server uses rank-based flight permissions (e.g. via LuckPerms or a rank plugin) — players who had flight before vanishing will retain it after unvanishing instead of being grounded unexpectedly.
-
-## Resync on Respawn / World Change
+## Resync After Events
 
 Flight state is fully restored after:
 - Death and respawn
 - Nether/End portal transitions
-- Gamemode changes (e.g. `/gamemode survival` while vanished no longer disables flight)
+- Gamemode changes (e.g. `/gamemode survival` while vanished no longer removes flight)

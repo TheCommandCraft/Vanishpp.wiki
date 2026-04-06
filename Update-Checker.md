@@ -1,29 +1,31 @@
 # Update Checker
 
-Vanish++ automatically checks Modrinth for new versions on startup and periodically in the background.
+Vanish++ automatically checks Modrinth for new versions on startup and every hour in the background.
 
-## Behavior
+## Enabling / Disabling
 
-- Checks for updates on startup
-- Re-checks every hour without requiring a restart
-- Notifies staff with `vanishpp.update` in-game when a new version is available
+> 📁 `plugins/Vanishpp/config.yml` → `update-checker.enabled: false`  
+> 🔧 In-game: `/vconfig update-checker.enabled false`  
+> 🔄 Apply: `/vreload`
 
-## Configuration
+## Who Gets Notified
 
-```yaml
-update-checker:
-  enabled: true
-  modrinth-id: "vanishpp"
-  notify-mode: "PERMISSION"   # PERMISSION or LIST
-  notify-list: []             # used when notify-mode is LIST
-```
+> **Mode — notify anyone with a permission:**  
+> 📁 `plugins/Vanishpp/config.yml` → `update-checker.notify-mode: "PERMISSION"`  
+> Notifies all online players with `vanishpp.update`.
 
-### `notify-mode: PERMISSION`
-Any online player with `vanishpp.update` is notified.
+> **Mode — notify a specific list of players:**  
+> 📁 `plugins/Vanishpp/config.yml`
+> ```yaml
+> update-checker:
+>   notify-mode: "LIST"
+>   notify-list:
+>     - "Notch"
+>     - "Herobrine"
+> ```
+> Only those exact usernames receive notifications regardless of permissions.
 
-### `notify-mode: LIST`
-Only players whose usernames are in `notify-list` are notified, regardless of permissions.
+## Permission
 
-## Disabling
-
-Set `enabled: false` to disable all update checks.
+> `vanishpp.update` — receive update notifications when `notify-mode` is `PERMISSION`.  
+> Assign via: `/vperms <player> vanishpp.update set`

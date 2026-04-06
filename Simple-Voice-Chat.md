@@ -10,7 +10,19 @@ When a player vanishes, they are isolated in voice chat:
 
 When they unvanish, they rejoin the normal voice chat group.
 
-## Configuration
+## Enabling / Disabling
+
+> **Enable the integration:**  
+> 📁 `plugins/Vanishpp/config.yml` → `hooks.simple-voice-chat.enabled: true`  
+> 🔧 In-game: `/vconfig hooks.simple-voice-chat.enabled true`  
+> 🔄 Apply: `/vreload`
+
+> **Disable voice isolation without disabling the hook:**  
+> 📁 `plugins/Vanishpp/config.yml` → `hooks.simple-voice-chat.isolate-vanished-players: false`  
+> 🔧 In-game: `/vconfig hooks.simple-voice-chat.isolate-vanished-players false`  
+> 🔄 Apply: `/vreload`
+
+Full config block for reference:
 
 ```yaml
 hooks:
@@ -18,8 +30,6 @@ hooks:
     enabled: true
     isolate-vanished-players: true
 ```
-
-Set `enabled: false` to disable the integration entirely. Set `isolate-vanished-players: false` to keep the hook active but without isolation.
 
 > The Setup Advisor will warn on startup if `enabled: true` but Simple Voice Chat is not installed.
 

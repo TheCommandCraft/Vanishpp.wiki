@@ -14,14 +14,17 @@ Install Redis on your server or use a managed Redis service. Default port is `63
 
 ### 2. Configure Vanish++
 
-```yaml
-storage:
-  redis:
-    enabled: true
-    host: "localhost"
-    port: 6379
-    password: ""        # Leave empty if no auth is configured
-```
+> 📁 `plugins/Vanishpp/config.yml`:
+> ```yaml
+> storage:
+>   redis:
+>     enabled: true
+>     host: "localhost"
+>     port: 6379
+>     password: ""        # Leave empty if no auth is configured
+> ```
+> 🔧 In-game: `/vconfig storage.redis.enabled true`  
+> 🔄 Apply: `/vreload`
 
 Enable Redis on **every server** in your network that runs Vanish++. All servers must point to the same Redis instance.
 
