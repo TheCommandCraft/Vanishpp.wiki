@@ -10,7 +10,7 @@ Vanish++ hooks into the server's network layer via ProtocolLib to intercept and 
 
 ## Tab-Completion Scrubbing
 
-Vanished player names are stripped from tab-completion packets before they reach any client — in chat, vanilla commands, and plugin commands.
+Vanished player names are stripped from tab-completion packets before they reach any client - in chat, vanilla commands, and plugin commands.
 
 > **To disable:**  
 > 📁 `plugins/Vanishpp/config.yml` → `invisibility-features.hide-from-tab-complete: false`  
@@ -56,7 +56,7 @@ Players with `vanishpp.see` see vanished players in the tab list as gray, italic
 
 ## Fake Join / Quit Messages
 
-Vanish++ broadcasts a fake translation packet instead of a real join/quit — indistinguishable in any language.
+Vanish++ broadcasts a fake translation packet instead of a real join/quit - indistinguishable in any language.
 
 > **To customise fake message text:**  
 > 📁 `plugins/Vanishpp/config.yml` → `messages.fake-join` / `messages.fake-quit`  

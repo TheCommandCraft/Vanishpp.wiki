@@ -1,6 +1,6 @@
 # PlaceholderAPI
 
-Vanish++ registers its own PlaceholderAPI expansion when PlaceholderAPI is installed. These placeholders can be used in any plugin that supports PAPI — TAB, scoreboards, chat formatters, etc.
+Vanish++ registers its own PlaceholderAPI expansion when PlaceholderAPI is installed. These placeholders can be used in any plugin that supports PAPI - TAB, scoreboards, chat formatters, etc.
 
 ## Placeholders
 
@@ -16,6 +16,6 @@ Vanish++ registers its own PlaceholderAPI expansion when PlaceholderAPI is insta
 
 ## Notes
 
-- The TAB plugin does **not** require PAPI placeholders — it has a native hook. See [[TAB Plugin]].
+- The TAB plugin does **not** require PAPI placeholders - it has a native hook. See [[TAB Plugin]].
 - PAPI placeholders work inside `scoreboards.yml` lines if PlaceholderAPI is installed.
 - The Setup Advisor warns on startup if a PAPI placeholder is used in messages but PAPI is not installed.

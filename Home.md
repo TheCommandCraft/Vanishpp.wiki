@@ -1,6 +1,6 @@
 # Vanish++ Wiki
 
-Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanish plugin for Paper, Folia, Purpur, Spigot, and Bukkit — making vanished administrators **mathematically undetectable**.
+Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanish plugin for Paper, Folia, Purpur, Spigot, and Bukkit - making vanished administrators **mathematically undetectable**.
 
 > 📁 All plugin files live in `plugins/Vanishpp/` on your server.  
 > 🔧 Most settings can be changed live in-game with `/vconfig <key> <value>` and take effect immediately.  
@@ -25,7 +25,7 @@ Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanis
 | :--- | :--- |
 | [[Vanish Basics]] | What happens when you vanish, fake messages, staff notifications |
 | [[Packet-Level Hiding]] | Tab-completion scrubbing, server list, staff glow, packet suppression |
-| [[Personal Rules (VRules)]] | Per-player toggles — block breaking, mob targeting, chat, throwing, and more |
+| [[Personal Rules (VRules)]] | Per-player toggles - block breaking, mob targeting, chat, throwing, and more |
 | [[Silent Chests]] | Open containers without animation or sound |
 | [[Flight Control]] | Auto-fly on vanish, auto-land on unvanish |
 | [[Spectator Quick-Switch]] | Double-tap Shift to enter/exit Spectator mode instantly |
@@ -71,7 +71,7 @@ Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanis
 
 | Page | Description |
 | :--- | :--- |
-| [[Layered Permissions (Vanish Levels)]] | Staff tiers — control who can see whom while vanished |
+| [[Layered Permissions (Vanish Levels)]] | Staff tiers - control who can see whom while vanished |
 | [[Update Checker]] | Automatic Modrinth update notifications |
 | [[Setup Advisor]] | Startup warnings for missing dependencies or misconfigured hooks |
 
@@ -84,4 +84,4 @@ Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanis
 | Java | 21+ |
 | Minecraft | 1.21 – 1.21.x |
 | Server | Paper, Folia, Purpur, Spigot, or Bukkit |
-| ProtocolLib | 5.3.0+ *(recommended — unlocks stealth features)* |
+| ProtocolLib | 5.3.0+ *(recommended - unlocks stealth features)* |

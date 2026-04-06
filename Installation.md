@@ -4,7 +4,7 @@
 
 - Java 21 or newer
 - A Paper, Folia, Purpur, Spigot, or Bukkit server running Minecraft 1.21+
-- ProtocolLib 5.3.0+ *(highly recommended — required for stealth features)*
+- ProtocolLib 5.3.0+ *(highly recommended - required for stealth features)*
 
 ## Steps
 
@@ -32,8 +32,8 @@ ProtocolLib unlocks the full stealth feature set:
 - Staff glow indicator
 - Real-time scoreboard coordinate updates
 
-Without ProtocolLib the plugin still works, but these features are unavailable. The plugin will warn you on startup and in-game — you can silence this permanently with `/vignore`.
+Without ProtocolLib the plugin still works, but these features are unavailable. The plugin will warn you on startup and in-game - you can silence this permanently with `/vignore`.
 
 ## Updating
 
-Replace the old JAR with the new one and restart. The plugin automatically migrates your `config.yml` and language files to the new format — your customizations are preserved.
+Replace the old JAR with the new one and restart. The plugin automatically migrates your `config.yml` and language files to the new format - your customizations are preserved.

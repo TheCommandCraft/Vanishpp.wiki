@@ -4,7 +4,7 @@ A fully configurable sidebar shown automatically to vanished players with real-t
 
 > 📁 Layout configured in: `plugins/Vanishpp/scoreboards.yml`  
 > 📁 On/off switch in: `plugins/Vanishpp/config.yml`  
-> 🔄 Reload with `/vreload` — no restart needed.
+> 🔄 Reload with `/vreload` - no restart needed.
 
 ---
 
@@ -49,13 +49,13 @@ A fully configurable sidebar shown automatically to vanished players with real-t
 ## Update Speed
 
 > **Timer refresh rate (non-position values):**  
-> 📁 `plugins/Vanishpp/scoreboards.yml` → `update-interval: 1` *(ticks — 20 = 1 second)*
+> 📁 `plugins/Vanishpp/scoreboards.yml` → `update-interval: 1` *(ticks - 20 = 1 second)*
 
 > **Real-time coordinate updates on movement:**  
 > 📁 `plugins/Vanishpp/scoreboards.yml` → `movement-update: true` *(requires ProtocolLib)*
 
 > **Minimum time between movement refreshes:**  
-> 📁 `plugins/Vanishpp/scoreboards.yml` → `movement-cooldown: 100` *(milliseconds — 80–150ms recommended)*
+> 📁 `plugins/Vanishpp/scoreboards.yml` → `movement-cooldown: 100` *(milliseconds - 80–150ms recommended)*
 
 ---
 
@@ -110,4 +110,4 @@ PlaceholderAPI placeholders also work in any line if PAPI is installed.
 
 ## Column Auto-Alignment
 
-Lines containing `|` are automatically padded so the separator aligns on every line — no manual spacing needed.
+Lines containing `|` are automatically padded so the separator aligns on every line - no manual spacing needed.

@@ -13,7 +13,7 @@ On startup, the plugin reads the `config-version` key in `config.yml`. If it is 
 
 ## Language Files
 
-Language files (`lang/en.yml` and others) follow the same pattern — missing keys are filled in from defaults, existing customizations are kept.
+Language files (`lang/en.yml` and others) follow the same pattern - missing keys are filled in from defaults, existing customizations are kept.
 
 ## Migration Report
 

@@ -13,7 +13,7 @@ Run `/vanish` (or `/v`) to toggle your vanish state. Staff with `vanishpp.vanish
 ## What Happens When You Vanish
 
 ### Broadcast to Normal Players
-A fake "Player left the game" message is sent using the server's **native translation packet** — indistinguishable from a real disconnect, and shown in each player's own language.
+A fake "Player left the game" message is sent using the server's **native translation packet** - indistinguishable from a real disconnect, and shown in each player's own language.
 
 > **To customise the fake quit text:**  
 > 📁 `plugins/Vanishpp/config.yml` → `messages.fake-quit`  
@@ -26,9 +26,9 @@ A fake "Player left the game" message is sent using the server's **native transl
 
 ### Your State
 - Invisible to players without `vanishpp.see`
-- Flight enabled (requires `vanishpp.fly`) — see [[Flight Control]]
+- Flight enabled (requires `vanishpp.fly`) - see [[Flight Control]]
 - Night vision applied (requires `vanishpp.nightvision`)
-- God mode active — no damage, no hunger
+- God mode active - no damage, no hunger
 - Action bar shows a vanish indicator
 
 > **To change the action bar text:**  
@@ -53,7 +53,7 @@ Players with `vanishpp.see` see you in the tab list as a gray, italicized entry.
 - Real join message suppressed
 - Fake "Player joined the game" message broadcast to normal players
 - All vanish effects removed
-- Flight disabled (configurable — see [[Flight Control]])
+- Flight disabled (configurable - see [[Flight Control]])
 
 > **To customise the fake join text:**  
 > 📁 `plugins/Vanishpp/config.yml` → `messages.fake-join`  

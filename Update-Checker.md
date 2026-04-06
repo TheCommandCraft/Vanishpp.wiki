@@ -10,11 +10,11 @@ Vanish++ automatically checks Modrinth for new versions on startup and every hou
 
 ## Who Gets Notified
 
-> **Mode — notify anyone with a permission:**  
+> **Mode - notify anyone with a permission:**  
 > 📁 `plugins/Vanishpp/config.yml` → `update-checker.notify-mode: "PERMISSION"`  
 > Notifies all online players with `vanishpp.update`.
 
-> **Mode — notify a specific list of players:**  
+> **Mode - notify a specific list of players:**  
 > 📁 `plugins/Vanishpp/config.yml`
 > ```yaml
 > update-checker:
@@ -27,5 +27,5 @@ Vanish++ automatically checks Modrinth for new versions on startup and every hou
 
 ## Permission
 
-> `vanishpp.update` — receive update notifications when `notify-mode` is `PERMISSION`.  
+> `vanishpp.update` - receive update notifications when `notify-mode` is `PERMISSION`.  
 > Assign via: `/vperms <player> vanishpp.update set`

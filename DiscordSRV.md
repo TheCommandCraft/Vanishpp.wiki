@@ -21,7 +21,7 @@ Suppression applies even if a player reconnects while already vanished.
 
 ## Fake Join / Leave Messages
 
-When a player vanishes or unvanishes, Vanish++ sends fake join/leave messages to Discord using DiscordSRV's own `sendJoinMessage()` / `sendLeaveMessage()` methods. This means the messages honour **all** of your DiscordSRV settings — embed format, colours, player avatar, and webhook configuration.
+When a player vanishes or unvanishes, Vanish++ sends fake join/leave messages to Discord using DiscordSRV's own `sendJoinMessage()` / `sendLeaveMessage()` methods. This means the messages honour **all** of your DiscordSRV settings - embed format, colours, player avatar, and webhook configuration.
 
 The messages are indistinguishable from real join/quit events in Discord.
 

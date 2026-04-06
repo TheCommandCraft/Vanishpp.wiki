@@ -45,7 +45,7 @@ Toggles the vanish sidebar scoreboard on or off. See [[Vanish Scoreboard]] for f
 **Aliases:** `/vanishlist`
 **Permission:** `vanishpp.list`
 
-Shows an interactive list of all currently vanished players. Each name is clickable — hovering shows the player's vanish level and world, clicking runs `/vanish <player>` to unvanish them instantly.
+Shows an interactive list of all currently vanished players. Each name is clickable - hovering shows the player's vanish level and world, clicking runs `/vanish <player>` to unvanish them instantly.
 
 ---
 

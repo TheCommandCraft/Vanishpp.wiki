@@ -1,6 +1,6 @@
 # Proxy Plugin Compatibility
 
-Vanish++ stores vanish state in a persistent database (MySQL or PostgreSQL) that proxy plugins and custom code can read directly — enabling cross-network vanish awareness without plugin-to-plugin messaging.
+Vanish++ stores vanish state in a persistent database (MySQL or PostgreSQL) that proxy plugins and custom code can read directly - enabling cross-network vanish awareness without plugin-to-plugin messaging.
 
 ## Use Case
 
@@ -33,7 +33,7 @@ WHERE uuid = 'player-uuid-here';
 ## Security Best Practices
 
 - Use a **read-only database user** for proxy-side queries
-- Never write to Vanish++ tables from external code — use a separate table for proxy metadata
+- Never write to Vanish++ tables from external code - use a separate table for proxy metadata
 - If using Redis, subscribe to the vanish sync channel for real-time events instead of polling the database
 
 ## Real-Time Sync

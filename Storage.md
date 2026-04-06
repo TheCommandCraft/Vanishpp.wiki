@@ -70,17 +70,17 @@ The plugin creates all tables automatically on startup.
 > 🔧 In-game: `/vconfig storage.type POSTGRESQL`  
 > 🔄 Apply: `/vreload`
 
-> Note: PostgreSQL uses the same `mysql:` block in the config — the `type` field controls which driver is used.
+> Note: PostgreSQL uses the same `mysql:` block in the config - the `type` field controls which driver is used.
 
 ---
 
 ## Schema Versioning
 
-The plugin tracks a schema version in `vpp_schema_version` and runs migrations automatically on startup. This allows future schema changes without manual SQL. Migrations are idempotent — safe to run multiple times (e.g. on reload).
+The plugin tracks a schema version in `vpp_schema_version` and runs migrations automatically on startup. This allows future schema changes without manual SQL. Migrations are idempotent - safe to run multiple times (e.g. on reload).
 
 ## Performance
 
-All storage I/O is **asynchronous** — database reads/writes never block the main server thread. Vanish state and rules are cached in memory per-player on join and flushed on quit, so hot paths (block breaks, entity damage, etc.) never hit the database.
+All storage I/O is **asynchronous** - database reads/writes never block the main server thread. Vanish state and rules are cached in memory per-player on join and flushed on quit, so hot paths (block breaks, entity damage, etc.) never hit the database.
 
 ## Database Connection Monitoring
 

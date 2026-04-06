@@ -44,7 +44,7 @@ Whether the player can place blocks while vanished.
 ---
 
 ### `can_interact`
-Whether the player can interact with the world — chests, buttons, levers, villager trading.
+Whether the player can interact with the world - chests, buttons, levers, villager trading.
 
 | | |
 | :--- | :--- |
@@ -110,7 +110,7 @@ Whether the player triggers pressure plates, tripwires, farmland trampling, and 
 ---
 
 ### `can_throw`
-Whether the player can throw projectiles or use ranged weapons — snowballs, eggs, ender pearls, potions, bows, crossbows.
+Whether the player can throw projectiles or use ranged weapons - snowballs, eggs, ender pearls, potions, bows, crossbows.
 
 | | |
 | :--- | :--- |

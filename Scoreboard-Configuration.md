@@ -56,7 +56,7 @@ timezone: "default"
 ## Tips
 
 - Use `&8&m                     ` for a strikethrough divider line
-- Lines with `|` are auto-padded for alignment — no manual spacing needed
+- Lines with `|` are auto-padded for alignment - no manual spacing needed
 - Use `&` color codes or MiniMessage tags
 - PlaceholderAPI placeholders work in any line if PAPI is installed
 - `timezone` accepts any IANA timezone ID: `UTC`, `America/New_York`, `Europe/Berlin`, `Asia/Tokyo`, etc.

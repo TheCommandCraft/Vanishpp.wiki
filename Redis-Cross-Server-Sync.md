@@ -30,7 +30,7 @@ Enable Redis on **every server** in your network that runs Vanish++. All servers
 
 ### 3. Storage Backend
 
-Redis works alongside your primary storage (`YAML`, `MYSQL`, or `POSTGRESQL`). Redis handles live sync messages only — persistent data still goes to the primary backend.
+Redis works alongside your primary storage (`YAML`, `MYSQL`, or `POSTGRESQL`). Redis handles live sync messages only - persistent data still goes to the primary backend.
 
 ## How It Works
 
@@ -41,7 +41,7 @@ When a player vanishes or unvanishes on any server:
 
 ## Idempotency
 
-Duplicate sync messages (caused by network flakiness or message replays) are ignored — the same state change will not be applied twice.
+Duplicate sync messages (caused by network flakiness or message replays) are ignored - the same state change will not be applied twice.
 
 ## Shutdown Safety
 

@@ -12,7 +12,7 @@ Vanished players can open containers without producing any animation or sound.
 
 ## How It Works
 
-Vanish++ opens a snapshot copy of the inventory instead of the real container, preventing the `startOpen()` call entirely — no lid animation, no sound, no "chest is open" indicator on other clients. Changes sync back to the real inventory on close.
+Vanish++ opens a snapshot copy of the inventory instead of the real container, preventing the `startOpen()` call entirely - no lid animation, no sound, no "chest is open" indicator on other clients. Changes sync back to the real inventory on close.
 
 ## Enabling / Disabling
 

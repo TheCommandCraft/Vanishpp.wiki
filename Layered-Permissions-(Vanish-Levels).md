@@ -12,7 +12,7 @@ Every vanished player has a **vanish level** (default: 1). A player can only see
 | 5 | 5+ |
 | 10 | 10+ |
 
-This lets you create tiers — for example, senior admins vanish at level 10 and are invisible to junior mods vanishing at level 1.
+This lets you create tiers - for example, senior admins vanish at level 10 and are invisible to junior mods vanishing at level 1.
 
 ## Enabling / Disabling
 
@@ -20,7 +20,7 @@ This lets you create tiers — for example, senior admins vanish at level 10 and
 > 🔧 In-game: `/vconfig permissions.layered-permissions-enabled false`  
 > 🔄 Apply: `/vreload`
 
-Set to `false` to disable the system — all vanished players are visible to all staff with `vanishpp.see`.
+Set to `false` to disable the system - all vanished players are visible to all staff with `vanishpp.see`.
 
 ## Defaults
 

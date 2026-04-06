@@ -14,7 +14,7 @@ No setup required. As long as TAB is installed and loaded before Vanish++, the h
 
 The vanish prefix is applied at 2, 20, and 60 ticks after join. This catches cases where TAB's async pipeline overrides the prefix at different stages after login.
 
-## Fallback — Without TAB
+## Fallback - Without TAB
 
 If TAB is not installed, Vanish++ falls back to the Bukkit Scoreboard Team system for the tab prefix.
 
