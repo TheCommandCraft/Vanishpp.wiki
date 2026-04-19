@@ -13,6 +13,7 @@ Vanish++ registers its own PlaceholderAPI expansion when PlaceholderAPI is insta
 | `%vanishpp_prefix%` | `[VANISHED]` | The configured vanish prefix (empty if visible) |
 | `%vanishpp_pickup%` | `Enabled` | Current item pickup toggle status |
 | `%vanishpp_vanished_list%` | `Notch, Herobrine` | Comma-separated list of online vanished players |
+| `%vanishpp_visible_player_list%` | `Steve, Alex` | Comma-separated list of online non-vanished (visible) players |
 
 ## Notes
 
