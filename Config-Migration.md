@@ -11,9 +11,16 @@ On startup, the plugin reads the `config-version` key in `config.yml`. If it is 
 3. Removed or renamed keys are handled gracefully
 4. The `config-version` is updated to the new value
 
-## Language Files
+## Language Files (`messages.yml`)
 
-Language files (`lang/en.yml` and others) follow the same pattern - missing keys are filled in from defaults, existing customizations are kept.
+`messages.yml` is automatically migrated on every startup. The plugin compares your file against the built-in defaults and writes any missing keys back to disk with their default values. Your existing customizations are never overwritten.
+
+This means:
+- Upgrading to a new version never leaves a key undefined — new messages added in the update appear immediately with sensible defaults.
+- You can safely edit any existing value; only **missing** keys are added.
+- No manual diff or copy-paste required when updating.
+
+`scoreboards.yml` and `config.yml` follow the same pattern — missing keys are filled from defaults and existing values are preserved.
 
 ## Migration Report
 

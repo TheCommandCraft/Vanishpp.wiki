@@ -67,6 +67,16 @@ Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanis
 
 ---
 
+## 🆕 New in 1.1.8
+
+| Page | Description |
+| :--- | :--- |
+| [[Commands]] | `/vspec`, `/vfollow`, `/vhistory`, `/vstats`, `/vadmin`, `/vwand`, `/vzone`, `/vincognito`, `/vautovanish` — see the Commands page |
+| [[Vanish Basics]] | Bulk vanish (`/vanish all`/`world`), reason tracking, `/msg`/`/tell` detection prevention |
+| [[Config Migration]] | `messages.yml` now auto-migrates: missing keys are added from defaults on every load |
+
+---
+
 ## 🔧 Advanced
 
 | Page | Description |

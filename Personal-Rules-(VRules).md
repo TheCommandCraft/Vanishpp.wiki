@@ -48,9 +48,9 @@ Whether the player can interact with the world - chests, buttons, levers, villag
 
 | | |
 | :--- | :--- |
-| **Default** | `true` |
-| **Change default** | 📁 `config.yml` → `default-rules.can_interact: false` |
-| **Per-player** | `/vrules can_interact false` |
+| **Default** | `false` |
+| **Change default** | 📁 `config.yml` → `default-rules.can_interact: true` |
+| **Per-player** | `/vrules can_interact true` |
 
 ---
 
