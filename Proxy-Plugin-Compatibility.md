@@ -1,6 +1,8 @@
 # Proxy Plugin Compatibility
 
-Vanish++ stores vanish state in a persistent database (MySQL or PostgreSQL) that proxy plugins and custom code can read directly - enabling cross-network vanish awareness without plugin-to-plugin messaging.
+Vanish++ ships a native **Velocity** proxy plugin (`vanishpp-velocity`) that syncs vanish state across your network directly via plugin messaging — no database polling required. It also mirrors the [[LuckPerms context|Permissions#luckperms-context]] (`vanishpp:vanished`) from the Paper side, so permission conditions on that context work the same whether they're checked at the proxy or a backend server.
+
+If you're not running the native Velocity plugin (e.g. BungeeCord, or custom tooling), Vanish++ also stores vanish state in a persistent database (MySQL or PostgreSQL) that proxy plugins and custom code can read directly - enabling cross-network vanish awareness without plugin-to-plugin messaging.
 
 ## Use Case
 

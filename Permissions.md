@@ -69,6 +69,20 @@ All permissions default to **OP**. Assign them via your permission plugin (LuckP
 
 ---
 
+## LuckPerms Context
+
+If LuckPerms is installed (Paper *or* Velocity), Vanish++ registers a `vanishpp:vanished` context — `true`/`false` — so you can condition permissions/groups on whether a player is currently vanished, without a hard-coded permission node.
+
+```
+/lp user <player> permission set some.permission true vanishpp:vanished=true
+```
+
+- Works identically on Paper and on the Velocity proxy (added in 1.1.9) — a condition set on one evaluates consistently on the other, since the proxy sources its own copy from the same cross-server vanish state the rest of Vanish++ already keeps in sync.
+- Updates live: the context flips the instant a player vanishes/unvanishes, no relog needed.
+- Optional — if LuckPerms isn't installed, this is skipped entirely and nothing else is affected.
+
+---
+
 ## Managing Without a Permission Plugin
 
 Use the built-in `/vperms` command:

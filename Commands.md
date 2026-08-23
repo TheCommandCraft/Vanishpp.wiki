@@ -67,7 +67,7 @@ Shows an interactive list of all currently vanished players. Each name is clicka
 ---
 
 ## `/vspec <player|stop>`
-**Permission:** `vanishpp.spec`
+**Permission:** `vanishpp.spectator` and `vanishpp.vanish`
 
 Quick-spectate a specific player. Teleports you to them in Spectator mode. Use `/vspec stop` to return to your previous location and gamemode.
 
@@ -79,7 +79,7 @@ Quick-spectate a specific player. Teleports you to them in Spectator mode. Use `
 ---
 
 ## `/vfollow <player|stop>`
-**Permission:** `vanishpp.follow`
+**Permission:** `vanishpp.spectator`
 
 Lock your camera to silently follow another player. A HUD indicator shows the active target. Stops automatically if the target disconnects. You must be vanished to use this command.
 
