@@ -84,6 +84,7 @@ Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanis
 | [[Layered Permissions (Vanish Levels)]] | Staff tiers - control who can see whom while vanished |
 | [[Update Checker]] | Automatic Modrinth update notifications |
 | [[Setup Advisor]] | Startup warnings for missing dependencies or misconfigured hooks |
+| [[Developer API]] | Hook into Vanish++ from your own plugin |
 
 ---
 
