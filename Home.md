@@ -61,6 +61,7 @@ Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanis
 | [[PlaceholderAPI]] | All `%vanishpp_*%` placeholders |
 | [[TAB Plugin]] | Native tab list prefix support |
 | [[DiscordSRV]] | Suppress Discord join/quit/death/advancement announcements |
+| [[Statusbot]] | Hide vanished players from the Statusbot Discord bot |
 | [[EssentialsX]] | Hide from `/who`, `/list`, `/online` |
 | [[Dynmap]] | Hide from the web map |
 | [[Simple Voice Chat]] | Isolate vanished players from proximity voice chat |
