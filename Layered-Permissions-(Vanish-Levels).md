@@ -14,6 +14,8 @@ Every vanished player has a **vanish level** (default: 1). A player can only see
 
 This lets you create tiers - for example, senior admins vanish at level 10 and are invisible to junior mods vanishing at level 1.
 
+Since 1.2.0 the same rule covers everything that could give a higher-level player away: join and vanish notices, vanished chat, the tab list, `/vlist`, `/vhistory`, placeholders and voice chat.
+
 ## Enabling / Disabling
 
 > 📁 `plugins/Vanishpp/config.yml` → `permissions.layered-permissions-enabled: true`  

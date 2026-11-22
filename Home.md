@@ -3,7 +3,7 @@
 Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanish plugin for Paper, Folia, Purpur, Spigot, and Bukkit - making vanished administrators **mathematically undetectable**.
 
 > 📁 All plugin files live in `plugins/Vanishpp/` on your server.  
-> 🔧 Most settings can be changed live in-game with `/vconfig <key> <value>` and take effect immediately.  
+> 🔧 Most settings can be changed live in-game with `/vconfig`, for example `/vconfig hooks simple-voice-chat enabled false`, and take effect immediately. `/vhelp` has a [Wiki] button for every command.  
 > 🔄 After editing any file directly, run `/vreload` to apply changes without a restart.
 
 ---
@@ -16,6 +16,8 @@ Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanis
 | [[Commands]] | Every command, its aliases, permissions, and usage |
 | [[Permissions]] | Full permissions reference and how to assign them |
 | [[Configuration Reference]] | Complete `config.yml` key-by-key breakdown |
+| [[Languages]] | Change or translate every message (English and Chinese included) |
+| [[Troubleshooting]] | Common problems and how to fix them |
 
 ---
 
@@ -68,13 +70,17 @@ Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanis
 
 ---
 
-## 🆕 New in 1.1.8
+## 🆕 Recently Added
 
-| Page | Description |
+| Version | What's new |
 | :--- | :--- |
-| [[Commands]] | `/vspec`, `/vfollow`, `/vhistory`, `/vstats`, `/vadmin`, `/vwand`, `/vzone`, `/vincognito`, `/vautovanish` — see the Commands page |
-| [[Vanish Basics]] | Bulk vanish (`/vanish all`/`world`), reason tracking, `/msg`/`/tell` detection prevention |
-| [[Config Migration]] | `messages.yml` now auto-migrates: missing keys are added from defaults on every load |
+| 1.2.1 | Vanished players keep their own team, and the `[V]`/`[VANISHED]` prefixes go in front of other plugins' prefixes ([[TAB Plugin]]), vanished players can [hear everyone](Simple-Voice-Chat) in voice chat if you want, [`/vconfig`](Commands#vconfig) is browsed level by level, `/vhelp` links to this wiki |
+| 1.2.0 | Security update, [update priorities](Update-Checker#update-priorities-120), auto-vanish join notice, [`proxy.enabled`](Proxy-Plugin-Compatibility#velocity-setup) for Velocity networks, `/plugins` keeps the server's layout |
+| 1.1.11 | Mobs look at players like in vanilla but never at vanished ones, no invisibility potion while vanished, now loads on Paper 1.20.6 |
+| 1.1.10 | Tab list works with every ProtocolLib version (see [[Troubleshooting]]) |
+| 1.1.9.1 | [`/vinfo`](Commands#vinfo) shows your version and update status, update checks fall back to GitHub |
+| 1.1.9 | [[Statusbot]] integration, [[Languages]] (every message translatable, Chinese included) |
+| 1.1.8 | `/vspec`, `/vfollow`, `/vhistory`, `/vstats`, `/vadmin`, `/vwand`, `/vzone`, `/vincognito`, `/vautovanish`, bulk vanish - see [[Commands]] |
 
 ---
 
@@ -94,6 +100,6 @@ Welcome to the official Vanish++ documentation. Vanish++ is a packet-level vanis
 | | |
 | :--- | :--- |
 | Java | 21+ |
-| Minecraft | 1.21 – 1.21.x |
+| Minecraft | 1.20.6 – 26.3 |
 | Server | Paper, Folia, Purpur, Spigot, or Bukkit |
-| ProtocolLib | 5.3.0+ *(recommended - unlocks stealth features)* |
+| ProtocolLib | a version that supports your Minecraft version, 5.4.0 covers 1.20.6 – 26.3 *(recommended - unlocks stealth features)* |

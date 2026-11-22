@@ -11,7 +11,7 @@ A fully configurable sidebar shown automatically to vanished players with real-t
 ## Toggling
 
 ```
-/vscoreboard   (alias: /vsb)
+/vanishscoreboard   (alias: /vsb)
 ```
 
 **Permission:** `vanishpp.scoreboard`

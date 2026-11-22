@@ -2,9 +2,9 @@
 
 Vanish++ hooks into the server's network layer via ProtocolLib to intercept and suppress packets that would reveal a vanished player's existence.
 
-> All features on this page require **ProtocolLib 5.3.0+**.  
+> The features on this page need **ProtocolLib** in a version that supports your Minecraft version (5.4.0 runs on 1.20.6 – 26.3). Team packets are the exception: since 1.2.1 Vanish++ handles those itself on Paper, with or without ProtocolLib.  
 > 📁 All settings are in `plugins/Vanishpp/config.yml`  
-> 🔧 Change any value in-game with `/vconfig <key> <value>` then `/vreload`
+> 🔧 Change any value in-game with `/vconfig`, for example `/vconfig invisibility-features silent-chests false`
 
 ---
 
@@ -95,4 +95,4 @@ The following packets are suppressed for unauthorized clients:
 | `ENTITY_HEAD_ROTATION` | Head tracking |
 | `COLLECT` | Item pickup (scrubs vanished names) |
 | `SET_PASSENGERS` | Mount/unmount events |
-| `SCOREBOARD_TEAM` | Team packets (removes vanished names) |
+| `SCOREBOARD_TEAM` | Team packets: players who can't see a vanished player get no team updates about them; staff get the `[V]` nametag in front of the player's own prefix. Done without ProtocolLib since 1.2.1, see [[TAB Plugin]] |

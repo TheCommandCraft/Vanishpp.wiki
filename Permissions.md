@@ -33,18 +33,32 @@ All permissions default to **OP**. Assign them via your permission plugin (LuckP
 
 | Permission | Description |
 | :--- | :--- |
-| `vanishpp.fly` | Automatically gain flight when vanishing |
+| `vanishpp.fly` | Automatically gain flight when vanishing. Required since 1.2.0: without it, vanishing gives no flight (flight from other plugins is left alone) |
 | `vanishpp.nightvision` | Automatically gain night vision when vanishing |
-| `vanishpp.nohunger` | No hunger loss while vanished |
-| `vanishpp.notarget` | Mobs do not target you while vanished |
 | `vanishpp.silentchest` | Open containers silently |
-| `vanishpp.pickup` | Toggle item pickup with `/vanishpickup` |
-| `vanishpp.pickup.others` | Toggle item pickup for other players |
 | `vanishpp.chat` | Send chat messages while vanished |
-| `vanishpp.no-raid` | Prevent triggering raids while vanished |
-| `vanishpp.no-sculk` | Prevent activating sculk sensors while vanished |
-| `vanishpp.no-trample` | Prevent trampling farmland/turtle eggs while vanished |
-| `vanishpp.join-vanished` | Join the server already in vanish state |
+
+No hunger, mob targeting, raids, sculk sensors and trampling are not permissions: they are set for everyone with the [`invisibility-features`](Configuration-Reference#invisibility-features) options and per player with [[Personal Rules (VRules)]]. The permissions `vanishpp.nohunger`, `vanishpp.notarget`, `vanishpp.no-raid`, `vanishpp.no-sculk`, `vanishpp.no-trample`, `vanishpp.join-vanished`, `vanishpp.pickup` and `vanishpp.pickup.others` never did anything and were removed in 1.2.1.
+
+## Tools & Admin
+
+| Permission | Default | Description |
+| :--- | :--- | :--- |
+| `vanishpp.vanish.bulk` | op | `/vanish all` and `/vanish world` |
+| `vanishpp.history` | op | View the vanish audit log (`/vhistory`) |
+| `vanishpp.stats` | op | View your own vanish statistics (`/vstats`) |
+| `vanishpp.stats.others` | op | View vanish statistics of other players |
+| `vanishpp.admin` | op | Admin dashboard (`/vadmin`) and `/vdowngrade` |
+| `vanishpp.wand` | op | Get the vanish toggle wand (`/vwand`) |
+| `vanishpp.changelog` | op | In-game changelog (`/vchangelog`) |
+| `vanishpp.zone` | op | Create and manage no-vanish zones (`/vzone`) |
+| `vanishpp.zone.bypass` | false | Not forced to unvanish inside no-vanish zones |
+| `vanishpp.incognito` | op | Incognito mode (`/vincognito`) |
+| `vanishpp.incognito.others` | op | Toggle incognito for other players |
+| `vanishpp.invsee` | op | Shift-right-click a player while vanished to view their inventory |
+| `vanishpp.invsee.modify` | op | Change the inventory you're viewing |
+
+**Reserved, no effect yet:** `vanishpp.vanish.timed`, `vanishpp.combat.bypass` and `vanishpp.ratelimit.bypass` belong to features that aren't implemented yet (timed vanish, anti-combat vanish, vanish rate limit). Setting them does nothing for now.
 
 ## Spectator
 
@@ -57,7 +71,7 @@ All permissions default to **OP**. Assign them via your permission plugin (LuckP
 
 | Permission | Description |
 | :--- | :--- |
-| `vanishpp.scoreboard` | Use `/vscoreboard` and see the vanish scoreboard |
+| `vanishpp.scoreboard` | Use `/vanishscoreboard` (`/vsb`) and see the vanish scoreboard |
 | `vanishpp.scoreboard.bypass` | Prevent the scoreboard from auto-showing on vanish |
 
 ## Warnings

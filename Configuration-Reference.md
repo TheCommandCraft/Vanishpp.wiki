@@ -1,6 +1,18 @@
 # Configuration Reference
 
-All settings live in `plugins/Vanishpp/config.yml`. Edit in-game with `/vconfig <key> [value]` or directly in the file and reload with `/vreload`.
+All settings live in `plugins/Vanishpp/config.yml`. Edit them in-game with [`/vconfig`](Commands#vconfig), for example `/vconfig hooks simple-voice-chat enabled false` (one argument per level; Tab shows the options of each level), or edit the file and reload with `/vreload`.
+
+---
+
+## language
+
+```yaml
+language: en-us
+```
+
+Which language file to use for all messages, GUI text and scoreboard labels. Ships with `en-us` and `zh-cn`. See [[Languages]].
+
+`config-version` (below it) is used for automatic migrations. Don't change it.
 
 ---
 
@@ -20,8 +32,8 @@ messages:
 
 ```yaml
 vanish-appearance:
-  tab-prefix: "&7[VANISHED] "     # Prefix in the tab list (visible to staff only).
-  nametag-prefix: "&7[V] "        # Prefix above the player's head (staff only).
+  tab-prefix: "&7[VANISHED] "     # Staff only, in front of the player's own tab name. Empty = off.
+  nametag-prefix: "&7[V] "        # Staff only, in front of the player's own nametag prefix. Empty = off.
   action-bar:
     enabled: true
     text: "&bYou are currently VANISHED"
@@ -35,7 +47,8 @@ vanish-appearance:
 
 ```yaml
 vanish-gamemodes:
-  enabled: true    # Master switch for the Spectator Quick-Switch feature.
+  enabled: true            # Master switch for the Spectator Quick-Switch feature.
+  default-spectator: true  # Switch to spectator mode automatically when vanishing.
 ```
 
 ---
@@ -80,6 +93,7 @@ invisibility-features:
   prevent-sleeping: true          # Cannot sleep in beds while vanished.
   prevent-entity-interact: true   # Cannot ride horses or interact with entities.
   prevent-accidental-chat: true   # Chat messages require /vchat confirm.
+  invsee-shift-click: true        # Shift-right-click a player to view their inventory (needs vanishpp.invsee).
 ```
 
 ---
@@ -136,11 +150,13 @@ default-rules:
 ```yaml
 hooks:
   simple-voice-chat:
-    enabled: true
-    isolate-vanished-players: true
+    enabled: true                    # Only players who can see a vanished player hear them.
+    vanished-can-hear-others: false  # 1.2.1+: vanished players also hear visible players.
   essentials:
     simulate-join-leave: false    # Use EssentialsX custom join/quit messages.
 ```
+
+See [[Simple Voice Chat]]. `isolate-vanished-players` was removed in 1.2.1: isolation is always on while the hook is enabled.
 
 ---
 
@@ -185,10 +201,94 @@ See [[Scoreboard Configuration]] for layout and placeholders.
 ```yaml
 update-checker:
   enabled: true
-  modrinth-id: "vanishpp"
-  notify-mode: "PERMISSION"
+  notify-mode: "PERMISSION"   # PERMISSION or LIST
   notify-list: []
+  show-beta: true             # also notify about beta versions
+  show-alpha: true            # also notify about alpha versions
+  notify-level: "feature"     # 1.2.0+: feature, security or critical
 ```
+
+See [[Update Checker]]. The old `modrinth-id` option was removed in 1.1.9.1, the checker now always uses the project's fixed Modrinth ID.
+
+---
+
+## proxy
+
+*(1.2.0+)* Only for Paper servers behind a Velocity proxy. See [[Proxy Plugin Compatibility#velocity-setup]].
+
+```yaml
+proxy:
+  enabled: false     # true on every backend behind Velocity; restart Paper after changing it
+  server-name: ""    # optional backend name; otherwise the server IP and port are used
+```
+
+---
+
+## bossbar
+
+```yaml
+bossbar:
+  enabled: true
+  title: "&7[Vanished]"
+  color: "BLUE"     # BLUE, GREEN, PINK, PURPLE, RED, WHITE, YELLOW
+  style: "SOLID"    # SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+```
+
+A bossbar shown only to the vanished player as a reminder that they're vanished.
+
+---
+
+## webhook
+
+```yaml
+webhook:
+  enabled: false
+  urls: []
+  payload-template: '{"player":"{player}","action":"{action}","reason":"{reason}","server":"{server}","timestamp":"{timestamp}"}'
+  auth-header: ""
+```
+
+Sends an HTTP POST to every URL in `urls` when someone vanishes or unvanishes. Variables: `{player}`, `{uuid}`, `{action}`, `{reason}`, `{server}`, `{timestamp}`. `auth-header` is sent as the `Authorization` header if set (for example `Bearer mytoken`).
+
+---
+
+## vanish-wand
+
+```yaml
+vanish-wand:
+  enabled: true
+  material: "BLAZE_ROD"
+  display-name: "&6✦ Vanish Wand"
+```
+
+The item given by `/vwand`. Right-clicking it toggles vanish.
+
+---
+
+## incognito
+
+```yaml
+incognito:
+  fake-names: ["Steve", "Alex", ...]
+```
+
+Names picked at random by `/vincognito` when no name is given. Each must be a valid Minecraft name (16 characters max).
+
+---
+
+## vanish-history
+
+```yaml
+vanish-history:
+  enabled: true        # record vanish/unvanish events for /vhistory
+  retention-days: 30   # delete older entries; 0 keeps them forever
+```
+
+Old entries are cleaned up in the background every minute.
+
+## Removed options
+
+`afk-auto-vanish`, `anti-combat-vanish`, `vanish-rate-limit`, `timed-vanish`, `staff-sounds` and `world-rules` never did anything and were removed in 1.2.0. `hooks.simple-voice-chat.isolate-vanished-players` was removed in 1.2.1. Vanish++ removes it from your config automatically; the others can be deleted by hand.
 
 ---
 

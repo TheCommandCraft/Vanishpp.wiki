@@ -11,9 +11,9 @@ On startup, the plugin reads the `config-version` key in `config.yml`. If it is 
 3. Removed or renamed keys are handled gracefully
 4. The `config-version` is updated to the new value
 
-## Language Files (`messages.yml`)
+## Language Files (`languages/`)
 
-`messages.yml` is automatically migrated on every startup. The plugin compares your file against the built-in defaults and writes any missing keys back to disk with their default values. Your existing customizations are never overwritten.
+All messages live in `plugins/Vanishpp/languages/` (`messages_<language>.yml` and `scoreboards_<language>.yml`, see [[Languages]]). On every startup and `/vreload`, the active language file is compared with the built-in defaults, and any missing keys are written back with their default text. If a translation lacks a key, the English text is used for it. Your existing changes are never overwritten.
 
 This means:
 - Upgrading to a new version never leaves a key undefined — new messages added in the update appear immediately with sensible defaults.

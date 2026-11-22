@@ -4,27 +4,38 @@ Other plugins can hook into Vanish++ through `net.thecommandcraft.vanishpp.api.V
 
 ## Setup
 
-Vanish++ is not published to a Maven repository yet. Download the jar from the [releases](https://github.com/TheCommandCraft/Vanishpp/releases) and add it as a compile-only dependency so it doesn't get shaded into your plugin.
+Vanish++ is available through [Modrinth's Maven repository](https://support.modrinth.com/en/articles/8801191-modrinth-maven). Add it as a compile-only dependency so it doesn't get shaded into your plugin (the server provides it).
 
 **Gradle**
 ```kotlin
+repositories {
+    exclusiveContent {
+        forRepository { maven("https://api.modrinth.com/maven") { name = "Modrinth" } }
+        filter { includeGroup("maven.modrinth") }
+    }
+}
 dependencies {
-    compileOnly(files("libs/Vanishpp.jar"))
+    compileOnly("maven.modrinth:vanish-plus-plus:1.2.1")
 }
 ```
 
-**Maven** - install the jar into your local repository first:
-```
-mvn install:install-file -Dfile=Vanishpp.jar -DgroupId=net.thecommandcraft -DartifactId=vanishpp -Dversion=1.1.9 -Dpackaging=jar
+**Maven**
+```xml
+<repository>
+    <id>modrinth</id>
+    <url>https://api.modrinth.com/maven</url>
+</repository>
 ```
 ```xml
 <dependency>
-    <groupId>net.thecommandcraft</groupId>
-    <artifactId>vanishpp</artifactId>
-    <version>1.1.9</version>
+    <groupId>maven.modrinth</groupId>
+    <artifactId>vanish-plus-plus</artifactId>
+    <version>1.2.1</version>
     <scope>provided</scope>
 </dependency>
 ```
+
+Use the Vanish++ version you build against. The version number gives the Paper jar, which contains the API. Each version page on Modrinth also shows an exact coordinate with the version ID (for example `maven.modrinth:kbKpK1bc:vR0afCeO` for 1.2.0), which works too.
 
 Then add Vanish++ as a soft dependency in your `plugin.yml` so it loads before your plugin:
 ```yaml
@@ -73,6 +84,25 @@ These must be called on the main thread (on Folia: the player's region thread).
 | `vanish(Player, String reason)` | Vanishes the player with a reason |
 | `unvanish(Player)` | Unvanishes the player |
 | `setVanishReason(UUID, String reason)` | Changes the reason of the current session. Does nothing if the player isn't vanished |
+
+## Events
+
+All in `net.thecommandcraft.vanishpp.api.events`.
+
+| Event | Cancellable | When |
+| :--- | :--- | :--- |
+| `VanishEvent` | Yes | Before a player vanishes through a command, the API or another local request. `getExecutor()` is who triggered it. Cancelling it stops the vanish (since 1.2.0) |
+| `UnvanishEvent` | Yes | Before a player unvanishes, same as above |
+| `VanishStateChangeEvent` | No | After the state changed. `isVanished()` is the new state |
+
+Restoring a stored state (for example when a vanished player rejoins, or the proxy hands over the state on a server switch) does not fire the cancellable events, only `VanishStateChangeEvent`.
+
+```java
+@EventHandler
+public void onVanish(VanishEvent event) {
+    if (inArena(event.getPlayer())) event.setCancelled(true); // no vanishing inside the arena
+}
+```
 
 ## Without a dependency
 

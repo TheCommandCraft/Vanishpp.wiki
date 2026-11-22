@@ -1,28 +1,33 @@
 # TAB Plugin Integration
 
-Vanish++ has a native hook for [TAB by NEZNAMY](https://github.com/NEZNAMY/TAB), automatically displaying the vanish prefix in the tab list without any manual placeholder configuration.
+Vanish++ works with [TAB by NEZNAMY](https://github.com/NEZNAMY/TAB) without any setup, and it doesn't need TAB for anything.
 
-## How It Works
+## How It Works *(since 1.2.1)*
 
-When a player vanishes, Vanish++ calls the TAB API directly to set the prefix on that player's tab entry. When they unvanish, the prefix is removed. No configuration in TAB's own config files is required.
+Vanish++ never changes TAB's prefixes or anyone's team. Staff who can see a vanished player get the vanish prefixes **in front of** whatever TAB shows:
 
-## Setup
+| Where | What staff see | Everyone else |
+| :--- | :--- | :--- |
+| Above the head | `[V] ` + TAB's nametag prefix, color and suffix | The vanished player isn't there at all |
+| Tab list | `[VANISHED] ` + TAB's tab name (prefix, name, suffix) | The vanished player isn't listed |
 
-No setup required. As long as TAB is installed and loaded before Vanish++, the hook activates automatically.
+When the player unvanishes, staff see TAB's normal prefixes again. If TAB changes a prefix while the player is vanished (a rank change, an animation), the vanish prefix stays in front of the new one.
 
-## Multi-Stage Prefix Application
+This is done in the packets each staff member receives, so it works the same for TAB, LuckPerms-based formats, EssentialsX nicknames, `/team` prefixes or any other plugin that uses teams or tab names, and it works with or without ProtocolLib. It needs Paper (not Spigot).
 
-The vanish prefix is applied at 2, 20, and 60 ticks after join. This catches cases where TAB's async pipeline overrides the prefix at different stages after login.
+> **Change the prefixes:**  
+> 📁 `plugins/Vanishpp/config.yml` → `vanish-appearance.tab-prefix` and `vanish-appearance.nametag-prefix`  
+> 🔧 In-game: `/vconfig vanish-appearance tab-prefix "&7[V] "`  
+> Leave a prefix empty to turn it off.
 
-## Fallback - Without TAB
+## Incognito names
 
-If TAB is not installed, Vanish++ falls back to the Bukkit Scoreboard Team system for the tab prefix.
+With TAB installed, an incognito alias (`/vincognito`) is shown through TAB's API, so it isn't overwritten by TAB.
 
-> **Change the fallback tab prefix:**  
-> 📁 `plugins/Vanishpp/config.yml` → `vanish-appearance.tab-prefix: "&7[VANISHED] "`  
-> 🔧 In-game: `/vconfig vanish-appearance.tab-prefix "&7[V] "`  
-> 🔄 Apply: `/vreload`
+## Before 1.2.1
 
-## Standard Metadata Fallback
+Older versions set the vanish prefix through TAB's API, which **replaced** TAB's own prefix (for example a rank) while the player was vanished, and put vanished players in a separate scoreboard team, which took them off their own team. Update to keep both.
 
-Even without TAB, Vanish++ sets the standard Bukkit `vanished` metadata on vanished players. Most tab plugins (CMI, TAB, custom skripts) automatically detect and respect this metadata.
+## Standard Metadata
+
+Vanish++ sets the standard Bukkit `vanished` metadata on vanished players. Most tab plugins (CMI, TAB, custom scripts) detect and respect it.
