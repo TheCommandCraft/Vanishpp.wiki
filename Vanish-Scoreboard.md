@@ -27,7 +27,7 @@ A fully configurable sidebar shown automatically to vanished players with real-t
 > **Auto-show on vanish:**  
 > 📁 `plugins/Vanishpp/config.yml` → `scoreboard.auto-show-on-vanish: false`  
 > 🔧 In-game: `/vconfig scoreboard.auto-show-on-vanish false`  
-> Players with `vanishpp.scoreboard.bypass` are never auto-shown the scoreboard.
+> Turning the scoreboard off with `/vsb` is remembered: it stays off on later vanishes (and on other servers with MySQL storage) until you turn it on again with `/vsb`.
 
 ---
 

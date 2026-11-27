@@ -14,6 +14,8 @@ Standalone servers leave `proxy.enabled: false`. With it off, Vanish++ ignores p
 
 The proxy pushes its own `config.yml` values to every backend, so most settings can be managed in one place.
 
+If a backend's own `config.yml` has a setting that differs from the proxy's, admins see a **Proxy Config Mismatch** warning on join with **[Apply to Proxy]** and **[Dismiss]**. Apply sends the backend's values to the proxy, which saves them in its `config.yml` (help comments stay) and pushes them to every backend. Since 1.2.2 the warning only lists settings that really differ from the proxy, so once applied it no longer shows on the other servers. Changing a setting in game with `/vconfig` also updates the proxy.
+
 ## Without the Velocity plugin
 
 If you're not running the native Velocity plugin (e.g. BungeeCord, or custom tooling), Vanish++ also stores vanish state in a persistent database (MySQL or PostgreSQL) that proxy plugins and custom code can read directly - enabling cross-network vanish awareness without plugin-to-plugin messaging.

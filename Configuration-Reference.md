@@ -150,7 +150,7 @@ default-rules:
 ```yaml
 hooks:
   simple-voice-chat:
-    enabled: true                    # Only players who can see a vanished player hear them.
+    enabled: auto                    # Only players who can see a vanished player hear them. auto: on when SVC is installed (1.2.2+).
     vanished-can-hear-others: false  # 1.2.1+: vanished players also hear visible players.
   essentials:
     simulate-join-leave: false    # Use EssentialsX custom join/quit messages.
@@ -289,6 +289,19 @@ Old entries are cleaned up in the background every minute.
 ## Removed options
 
 `afk-auto-vanish`, `anti-combat-vanish`, `vanish-rate-limit`, `timed-vanish`, `staff-sounds` and `world-rules` never did anything and were removed in 1.2.0. `hooks.simple-voice-chat.isolate-vanished-players` was removed in 1.2.1. Vanish++ removes it from your config automatically; the others can be deleted by hand.
+
+---
+
+## commands
+
+```yaml
+commands:
+  take-over-conflicts: true
+```
+
+| Key | Default | Description |
+| :--- | :--- | :--- |
+| `take-over-conflicts` | `true` | *Since 1.2.2.* When another plugin (DeluxeHub, EssentialsX, CMI) registered `/vanish`, `/v` or another Vanish++ command first, Vanish++ takes it back once every plugin has loaded and logs which plugin had it. The other plugin's command stays reachable as `/<plugin>:<command>`. `false` leaves them alone. |
 
 ---
 

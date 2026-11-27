@@ -6,7 +6,6 @@ On every startup, Vanish++ scans the active configuration and warns you about po
 
 | Condition | Warning |
 | :--- | :--- |
-| `hooks.simple-voice-chat.enabled: true` but plugin not installed | Hook enabled, dependency missing |
 | `hooks.essentials.simulate-join-leave: true` but EssentialsX not installed | Hook enabled, dependency missing |
 | A message contains `%placeholder%` but PlaceholderAPI not installed | PAPI placeholder used without PAPI |
 | ProtocolLib is missing | Stealth features unavailable |

@@ -26,9 +26,11 @@ ProtocolLib is optional. Without it, vanishing still works, but the packet-level
 
 ## "SimpleVoiceChat is NOT installed" warning
 
-The voice chat hook is on by default. If you don't use Simple Voice Chat, turn it off:
+Versions before 1.2.2 showed this warning on every server without Simple Voice Chat. Since 1.2.2 the setting is `auto`: the hook is on only when Simple Voice Chat is installed, so there is no warning and nothing to change. If you add Simple Voice Chat later, vanished players are protected right away and admins get a one-time notice with a **[Turn off]** button.
 
-> 🔧 `/vconfig hooks.simple-voice-chat.enabled false`
+## `/vanish` runs another plugin's vanish
+
+Hub and essentials plugins (DeluxeHub, EssentialsX, CMI) can register `/vanish` or `/v` before Vanish++. Since 1.2.2 Vanish++ takes its commands back once every plugin has loaded and logs it, for example `Took /vanish, /v from DeluxeHub`. The other plugin's command stays reachable as `/deluxehub:vanish`. To leave the other plugin in charge, set `commands.take-over-conflicts: false`.
 
 ## A player can see vanished staff
 

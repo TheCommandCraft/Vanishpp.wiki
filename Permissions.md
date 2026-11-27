@@ -72,7 +72,6 @@ No hunger, mob targeting, raids, sculk sensors and trampling are not permissions
 | Permission | Description |
 | :--- | :--- |
 | `vanishpp.scoreboard` | Use `/vanishscoreboard` (`/vsb`) and see the vanish scoreboard |
-| `vanishpp.scoreboard.bypass` | Prevent the scoreboard from auto-showing on vanish |
 
 ## Warnings
 

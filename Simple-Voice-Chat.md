@@ -26,6 +26,8 @@ By default a vanished player only hears players who can see them. Turn this on t
 
 ## Enabling / Disabling
 
+*Since 1.2.2* the setting is `auto` by default: the hook is on whenever Simple Voice Chat is installed and does nothing without it. When Simple Voice Chat is found, admins get one short notice with a **[Turn off]** button. `true` does the same without the notice, `false` turns it off. Configs from before 1.2.2 that still had the old default `true` are changed to `auto` once.
+
 > 📁 `plugins/Vanishpp/config.yml` → `hooks.simple-voice-chat.enabled: false`  
 > 🔧 In-game: `/vconfig hooks simple-voice-chat enabled false`  
 > Turning it off applies right away. Turning it back on needs a server restart.
@@ -37,13 +39,12 @@ Full config block for reference:
 ```yaml
 hooks:
   simple-voice-chat:
-    enabled: true
+    enabled: auto
     vanished-can-hear-others: false
 ```
 
 > **`isolate-vanished-players` was removed in 1.2.1.** Isolation is always on while the hook is enabled, and Vanish++ removes the old line from your config. Turning it off could only reveal vanished players in voice chat groups: for proximity chat, the voice chat client can't play the voice of a player it can't see anyway.
 
-> The [[Setup Advisor]] warns on startup if `enabled: true` but Simple Voice Chat is not installed.
 
 ## Setup
 
